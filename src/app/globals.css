@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  /* Green (primary) */
+  --color-brand-50:  #EEF9EF;
+  --color-brand-100: #D8F1DB;
+  --color-brand-500: #3DAE49;
+  --color-brand-600: #2F9A3B;
+  --color-brand-700: #247C2F;
+
+  /* Yellow (accent) */
+  --color-sun-100: #FFF6CC;
+  --color-sun-400: #FFC83D;
+  --color-sun-500: #F5B301;
+
+  /* Neutrals */
+  --color-ink-900: #1B1F1D;
+  --color-ink-600: #5B6560;
+  --color-ink-400: #98A19C;
+  --color-surface: #FFFFFF;
+  --color-page:    #F6F7F5;
+
+  /* Radius & shadow */
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 20px rgb(20 40 25 / 0.06);
+
+  /* Fonts */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+/* Hide scrollbars for horizontal snap carousels on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
