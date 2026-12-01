@@ -70,3 +70,17 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Subtle SaaS-grade atmospheric backgrounds */
+.bg-grid-subtle {
+  background-image: radial-gradient(rgb(36 124 47 / 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-mesh-fresh {
+  background-color: #f6f7f5;
+  background-image:
+    radial-gradient(at 15% 10%, rgb(61 174 73 / 0.10) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgb(255 200 61 / 0.12) 0px, transparent 45%),
+    radial-gradient(at 50% 90%, rgb(216 241 219 / 0.35) 0px, transparent 55%);
+}

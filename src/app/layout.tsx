@@ -38,7 +38,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-page text-ink-900 selection:bg-brand-500 selection:text-white">
+      <body className="min-h-full flex flex-col bg-mesh-fresh text-ink-900 selection:bg-brand-500 selection:text-white">
         <EnquiryProvider>
           <Navbar />
           <main className="flex-1 pb-20 md:pb-0">{children}</main>

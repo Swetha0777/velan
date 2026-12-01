@@ -37,11 +37,55 @@ export function ContactSection() {
   const [location, setLocation] = useState("");
   const [phoneOrEmail, setPhoneOrEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [companyWebsite, setCompanyWebsite] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic: selectedTopic,
+          name,
+          location,
+          phoneOrEmail,
+          message,
+          companyWebsite,
+          basketItems: detailedItems.map(({ product, qty }) => ({
+            name: product.name,
+            qty,
+          })),
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
+
+      if (!res.ok || !data.ok) {
+        setErrorMessage(
+          data.error || "Could not send your enquiry. Please try again."
+        );
+        return;
+      }
+
+      clearItems();
+      setSubmitted(true);
+    } catch {
+      setErrorMessage(
+        "Network error while sending your enquiry. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -49,6 +93,8 @@ export function ContactSection() {
     setLocation("");
     setPhoneOrEmail("");
     setMessage("");
+    setCompanyWebsite("");
+    setErrorMessage(null);
     setSubmitted(false);
   };
 
@@ -257,6 +303,28 @@ export function ContactSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                  {/* Honeypot field for bot protection */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="company-website">Company Website</label>
+                    <input
+                      id="company-website"
+                      name="companyWebsite"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={companyWebsite}
+                      onChange={(e) => setCompanyWebsite(e.target.value)}
+                    />
+                  </div>
+
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+                    >
+                      {errorMessage}
+                    </div>
+                  )}
                   <div>
                     <label
                       htmlFor="enquiry-topic"
@@ -357,9 +425,10 @@ export function ContactSection() {
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                    disabled={isSubmitting}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                   >
-                    Send Enquiry
+                    {isSubmitting ? "Sending Enquiry..." : "Send Enquiry"}
                     <ArrowRightIcon className="h-4 w-4" />
                   </button>
                 </form>

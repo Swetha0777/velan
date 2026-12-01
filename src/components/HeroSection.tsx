@@ -75,6 +75,21 @@ export function HeroSection() {
           {/* Visual Column */}
           <div className="animate-fade-up-delay-1 lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
+              {/* Floating Top-Right KPI Chip (Fullstory / Dovetail inspired) */}
+              <div className="absolute -right-2 -top-3 z-10 hidden rounded-2xl border border-white/40 bg-white/95 px-3.5 py-2.5 text-ink-900 shadow-lg backdrop-blur-xs sm:block">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">
+                  Fresh Dispatch
+                </p>
+                <div className="mt-0.5 flex items-center gap-2">
+                  <span className="text-base font-extrabold text-brand-700">
+                    98.4%
+                  </span>
+                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">
+                    On-time
+                  </span>
+                </div>
+              </div>
+
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border-4 border-white/25 bg-brand-50 shadow-2xl">
                 <PrototypeImage
                   src={HERO_IMAGE.url}

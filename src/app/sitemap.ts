@@ -4,7 +4,16 @@ import { PRODUCTS } from "@/data/catalog";
 const BASE_URL = "https://velancommercials.example.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/about", "/products", "/gallery", "/contact"].map(
+  const staticRoutes = [
+    "",
+    "/about",
+    "/products",
+    "/pricing",
+    "/dashboard",
+    "/login",
+    "/gallery",
+    "/contact",
+  ].map(
     (route) => ({
       url: `${BASE_URL}${route}`,
       lastModified: new Date(),
